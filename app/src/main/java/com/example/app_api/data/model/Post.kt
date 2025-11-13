@@ -1,0 +1,9 @@
+package com.example.app_api.data.model
+
+data class Post(
+
+    val userId : Int,
+    val id : Int,
+    val title : String,
+    val body : String
+)
