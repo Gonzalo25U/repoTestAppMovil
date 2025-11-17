@@ -2,8 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- ESTOS PERMISOS DEBEN ESTAR AQUÍ -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
     <application
         android:allowBackup="true"
+        android:usesCleartextTraffic="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -11,6 +16,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Appapi">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -18,8 +24,6 @@
             android:theme="@style/Theme.Appapi">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <!-- Permiso para las peticiones HTTP -->
-                <user-permission android:name="android.permission.Internet"/>
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>

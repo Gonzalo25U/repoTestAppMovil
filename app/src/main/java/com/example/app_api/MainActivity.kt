@@ -1,14 +1,10 @@
 package com.example.app_api
-
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.ui.Modifier
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.app_api.ui.postScreen.PostScreen
 import com.example.app_api.ui.theme.AppapiTheme
 
 class MainActivity : ComponentActivity() {
@@ -16,14 +12,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         // Permite que la app dibuje contenido debajo de las barras del sistema
-        WindowCompat.setDecorFitsSystemWindows(window, decorFitsSystemWindows = false)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
 
         // Aquí inicia Jetpack Compose
         setContent {
             // Aplicamos el tema Material 3
-            ApiRestTheme {
+            AppapiTheme {
                 // Inyectamos el ViewModel
-                val postViewModel: com.example.apirest.viewmodel.PostViewModel = viewModel()
+                val postViewModel: com.example.app_api.viewmodel.PostViewModel = viewModel()
 
                 // Llamamos a la pantalla principal y pasamos el ViewModel
                 PostScreen(viewModel = postViewModel)

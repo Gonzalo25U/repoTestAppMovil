@@ -4,6 +4,6 @@ import com.example.app_api.data.model.Post
 import retrofit2.http.GET
 
 interface ApiService{
-    @GET
+    @GET("posts")
     suspend fun getPosts(): List<Post>
 }
